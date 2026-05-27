@@ -50,12 +50,12 @@ public class MessageController {
 
     /**
      * 1) 일반 방식: 루프 돌면서 saveMessage N번 호출
-     * 예: POST /chat/bulk-test/normal (JSON Body)
      */
     @PostMapping("/bulk-test/normal")
     public String bulkTestNormal(@RequestBody BulkPerfTestRequest req) {
 
-        int count = req.count() <= 0 ? 10000 : req.count(); // body에 count 안 넣으면 기본 10000으로
+        // body에 count 안 넣으면 기본 10000으로
+        int count = req.count() <= 0 ? 10000 : req.count();
 
         // 테스트용 더미 메시지 생성
         List<String> messages = IntStream.range(0, count)
@@ -64,7 +64,6 @@ public class MessageController {
 
         long start = System.currentTimeMillis();
 
-        // ⬇⬇ 여기서 count(예: 1000) 만큼 Redis 호출
         for (String msg : messages) {
             messageService.saveMessage(req.roomId(), msg, req.userId());
         }
